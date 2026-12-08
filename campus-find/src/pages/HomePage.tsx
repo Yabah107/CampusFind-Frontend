@@ -6,6 +6,7 @@ import Icon from '../components/Icon'
 import type { IconName } from '../components/Icon'
 import ProductCard from '../components/ProductCard'
 import { sampleListings } from './homeData'
+import { Link } from 'react-router-dom'
 
 const categories: { label: string; icon: IconName }[] = [
   { label: 'Products', icon: 'shoppingCart' },
@@ -37,9 +38,20 @@ function HomePage() {
         <a className="brand-link" href="#home" aria-label="Campus Find home">
           <img src={campusFindLogo} alt="Campus Find" />
         </a>
+
+        <div className="header-actions">
+          <Link className="signin-button" to="/login">
+            Sign In
+          </Link>
+
+          <Link className="signup-button" to="/register">
+            Sign Up
+          </Link>
+
         <button className="notification-button" type="button" aria-label="Notifications">
           <Icon name="bell" size={21} />
         </button>
+      </div>
       </header>
 
       <main className="home-content">

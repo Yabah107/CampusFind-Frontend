@@ -1,0 +1,162 @@
+
+.signin-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+  background: #f5f6fa;
+  font-family: Arial, sans-serif;
+}
+
+.signin-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 30px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.signin-back {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #172554;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.signin-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.signin-heading h1 {
+  color: #172554;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.signin-heading p {
+  color: #777777;
+  font-size: 14px;
+}
+
+.signin-card form label {
+  display: block;
+  color: #333333;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.signin-card form > input,
+.signin-password-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  margin-bottom: 22px;
+  outline: none;
+  font-size: 14px;
+}
+
+.signin-card input:focus {
+  border-color: #172554;
+}
+
+.signin-password-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.signin-forgot {
+  border: none;
+  background: none;
+  color: #172554;
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 9px;
+}
+
+.signin-password-field {
+  position: relative;
+}
+
+.signin-password-field input {
+  padding-right: 65px;
+}
+
+.signin-password-field button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border: none;
+  background: none;
+  color: #172554;
+  cursor: pointer;
+}
+
+.signin-submit {
+  width: 100%;
+  padding: 14px;
+  background: #172554;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signin-submit:hover {
+  background: #243b78;
+}
+
+.signin-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+  color: #999999;
+  font-size: 12px;
+}
+
+.signin-divider::before,
+.signin-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #eeeeee;
+}
+
+.signin-google {
+  width: 100%;
+  padding: 13px;
+  background: white;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.signin-register {
+  text-align: center;
+  color: #777777;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.signin-register a {
+  color: #172554;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .signin-card {
+    padding: 28px 22px;
+  }
+}

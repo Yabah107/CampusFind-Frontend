@@ -566,6 +566,41 @@ a {
   box-shadow: 0 4px 10px rgb(23 55 127 / 24%);
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.signup-button {
+  text-decoration: none;
+  background: #172554;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.signup-button:hover {
+  background: #243b78;
+}
+
+.signin-button {
+  text-decoration: none;
+  background: transparent;
+  color: #172554;
+  padding: 10px 18px;
+  border: 1px solid #172554;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.signin-button:hover {
+  background: #f0f3fa;
+}
+
 @media (max-width: 760px) {
   .home-page {
     padding: 17px 20px 112px;
