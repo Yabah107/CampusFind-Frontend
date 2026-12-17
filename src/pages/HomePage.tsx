@@ -44,8 +44,9 @@ export default function HomePage({ userName = 'Anna' }: { userName?: string }) {
       <Navbar userName={userName} />
 
       <div className="intro">
-        <div>
-          <h1>Hello {userName}</h1>
+        <div className="intro-copy">
+          <span className="intro-eyebrow">Your campus, all in one place</span>
+          <h1>Hello, {userName}</h1>
           <p>Find your favorite campus spots</p>
         </div>
         <form className="search" role="search" onSubmit={(e) => {

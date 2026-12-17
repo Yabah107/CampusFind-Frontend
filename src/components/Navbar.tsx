@@ -5,6 +5,7 @@ const links = [
   ['Explore', '/explore'],
   ['Compare', '/compare'],
   ['Favorites', '/favorites'],
+  ['Add Business', '/add-business'],
 ]
 
 export default function Navbar({ userName }: { userName: string }) {
