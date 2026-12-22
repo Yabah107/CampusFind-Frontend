@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Review.css";
 
 const reviews = [
@@ -46,24 +47,24 @@ function Review() {
   return (
     <main className="review-page">
       <header className="review-header">
-        <a href="/" className="review-logo">
+        <Link to="/" className="review-logo">
           Campus<span>Find</span>
-        </a>
+        </Link>
 
         <nav className="review-nav">
-          <a href="/">Home</a>
-          <a href="/search">Explore</a>
-          <a href="/compare">Compare</a>
-          <a href="/favorites">Favorites</a>
+          <Link to="/">Home</Link>
+          <Link to="/search">Explore</Link>
+          <Link to="/compare">Compare</Link>
+          <Link to="/favorites">Favorites</Link>
         </nav>
 
         <button className="review-profile">P</button>
       </header>
 
       <section className="review-container">
-        <a href="/search" className="review-back">
+        <Link to="/search" className="review-back">
           ← Back to search
-        </a>
+        </Link>
 
         <div className="review-business">
           <div className="review-business-image">

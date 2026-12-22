@@ -566,6 +566,8 @@ function App() {
 
         {/* Our assigned pages */}
         <Route path="/search" element={<Search />} />
+        <Route path="/explore" element={<Search />} />
+        <Route path="/favorites" element={<Search />} />
         <Route path="/review" element={<Review />} />
       </Routes>
     </BrowserRouter>

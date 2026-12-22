@@ -56,7 +56,7 @@ export default function HomePage({ userName = 'Anna' }: { userName?: string }) {
           role="search"
           onSubmit={(e) => {
             e.preventDefault()
-            navigate('/search')
+            navigate(`/search${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`)
           }}
         >
           <Icon name="search" size={34} />

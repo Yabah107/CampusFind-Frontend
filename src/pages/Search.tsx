@@ -1,4 +1,5 @@
 
+import { Link, useSearchParams } from "react-router-dom";
 import { useState } from "react";
 import "./Search.css";
 
@@ -33,7 +34,8 @@ const places = [
 ];
 
 function Search() {
-  const [searchTerm, setSearchTerm] = useState("Ice cream");
+  const [searchParams] = useSearchParams();
+  const [searchTerm, setSearchTerm] = useState(searchParams.get("q") ?? "Ice cream");
   const [sortBy, setSortBy] = useState("popular");
 
   const filteredPlaces = places
@@ -52,15 +54,15 @@ function Search() {
   return (
     <main className="search-page">
       <header className="search-header">
-        <a href="/" className="search-logo">
+        <Link to="/" className="search-logo">
           Campus<span>Find</span>
-        </a>
+        </Link>
 
         <nav className="search-nav">
-          <a href="/">Home</a>
-          <a href="/search" className="active">Explore</a>
-          <a href="/compare">Compare</a>
-          <a href="/favorites">Favorites</a>
+          <Link to="/">Home</Link>
+          <Link to="/search" className="active">Explore</Link>
+          <Link to="/compare">Compare</Link>
+          <Link to="/favorites">Favorites</Link>
         </nav>
 
         <button className="search-profile">P</button>
@@ -118,7 +120,7 @@ function Search() {
 
                 <div className="search-card-bottom">
                   <strong>{place.price}</strong>
-                  <a href="/review">View details →</a>
+                  <Link to="/review">View details →</Link>
                 </div>
               </div>
             </article>

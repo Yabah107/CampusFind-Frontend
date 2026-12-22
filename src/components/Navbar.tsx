@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom'
 
 const links = [
   ['Home', '/'],
-  ['Explore', '/explore'],
+  ['Explore', '/search'],
   ['Compare', '/compare'],
   ['Favorites', '/favorites'],
   ['Add Business', '/add-business'],
