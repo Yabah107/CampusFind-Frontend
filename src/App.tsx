@@ -4,6 +4,8 @@ import HomePage from './pages/HomePage'
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import CampusLocationMap, { type CampusCoordinates } from './components/CampusLocationMap'
 import './App.css'
+import Search from './pages/Search'
+import Review from './pages/Review'
 
 const campusCenter: CampusCoordinates = { lat: 5.6502, lng: -0.1869 }
 
@@ -561,6 +563,10 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/add-business" element={<AddCampusBusinessPage />} />
         <Route path="/compare" element={<ComparePage />} />
+
+        {/* Our assigned pages */}
+        <Route path="/search" element={<Search />} />
+        <Route path="/review" element={<Review />} />
       </Routes>
     </BrowserRouter>
   )

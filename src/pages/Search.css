@@ -1,0 +1,274 @@
+
+.search-page {
+  min-height: 100vh;
+  background: #f8f9fc;
+  color: #20243a;
+}
+
+.search-header {
+  height: 76px;
+  padding: 0 7%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eeeef2;
+}
+
+.search-logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: #20243a;
+  text-decoration: none;
+}
+
+.search-logo span {
+  color: #635bdb;
+}
+
+.search-nav {
+  display: flex;
+  gap: 34px;
+}
+
+.search-nav a {
+  text-decoration: none;
+  color: #707487;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.search-nav a.active {
+  color: #635bdb;
+  font-weight: 700;
+}
+
+.search-profile {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #635bdb;
+  color: white;
+  font-weight: 700;
+}
+
+.search-content {
+  max-width: 1150px;
+  margin: auto;
+  padding: 65px 25px;
+}
+
+.search-intro {
+  margin-bottom: 32px;
+}
+
+.search-eyebrow {
+  color: #635bdb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.search-intro h1 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.search-intro > p:last-child {
+  color: #777b8d;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  padding: 10px 12px 10px 20px;
+  border: 1px solid #e7e7ef;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(20, 20, 50, 0.04);
+}
+
+.search-bar span {
+  font-size: 25px;
+  color: #777b8d;
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: transparent;
+}
+
+.search-bar button {
+  border: none;
+  border-radius: 7px;
+  background: #635bdb;
+  color: white;
+  padding: 13px 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 50px 0 25px;
+}
+
+.search-results-heading h2 {
+  margin: 0 0 7px;
+  font-size: 23px;
+}
+
+.search-results-heading p {
+  margin: 0;
+  color: #85899a;
+  font-size: 14px;
+}
+
+.search-results-heading select {
+  padding: 11px 15px;
+  border: 1px solid #e3e3eb;
+  border-radius: 7px;
+  background: white;
+  color: #44485c;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.search-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #ececf2;
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.search-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(20, 20, 50, 0.08);
+}
+
+.search-card > img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.search-card-body {
+  padding: 20px;
+}
+
+.search-card-top,
+.search-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-card-top {
+  color: #635bdb;
+  font-size: 12px;
+}
+
+.search-card h3 {
+  margin: 16px 0 8px;
+  font-size: 19px;
+}
+
+.search-location {
+  color: #85899a;
+  font-size: 13px;
+}
+
+.search-card-bottom {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #eeeef2;
+}
+
+.search-card-bottom strong {
+  font-size: 18px;
+}
+
+.search-card-bottom a {
+  color: #635bdb;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.search-empty {
+  text-align: center;
+  padding: 50px 20px;
+  color: #777b8d;
+}
+
+@media (max-width: 768px) {
+  .search-header {
+    padding: 0 20px;
+  }
+
+  .search-nav {
+    gap: 12px;
+  }
+
+  .search-nav a {
+    font-size: 12px;
+  }
+
+  .search-intro h1 {
+    font-size: 28px;
+  }
+
+  .search-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .search-header {
+    height: auto;
+    min-height: 70px;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+
+  .search-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-content {
+    padding: 40px 18px;
+  }
+
+  .search-bar {
+    gap: 8px;
+  }
+
+  .search-bar button {
+    padding: 12px;
+  }
+
+  .search-results-heading {
+    gap: 12px;
+  }
+}

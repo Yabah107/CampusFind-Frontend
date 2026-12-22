@@ -5,6 +5,7 @@ import StoreCard from '../components/StoreCard'
 import banner from '../assets/home/campus-banner.webp'
 import { allStores, categories, discounts, favourites, promos, topRated, type Store } from './homeData'
 import './HomePage.css'
+import { useNavigate } from 'react-router-dom'
 
 function Row({ title, children }: { title: string; children: ReactNode }) {
   const track = useRef<HTMLDivElement>(null)
@@ -26,6 +27,7 @@ export default function HomePage({ userName = 'Anna' }: { userName?: string }) {
   const [query, setQuery] = useState('')
   const [first, setFirst] = useState(0)
   const [liked, setLiked] = useState<string[]>(['volta', 'kingdom'])
+  const navigate = useNavigate()
 
   const toggle = (id: string) =>
     setLiked((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))
@@ -49,14 +51,27 @@ export default function HomePage({ userName = 'Anna' }: { userName?: string }) {
           <h1>Hello, {userName}</h1>
           <p>Find your favorite campus spots</p>
         </div>
-        <form className="search" role="search" onSubmit={(e) => {
-          e.preventDefault()
-          document.getElementById('explore-all')?.scrollIntoView({ behavior: 'smooth' })
-        }}>
+        <form
+          className="search"
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault()
+            navigate('/search')
+          }}
+        >
           <Icon name="search" size={34} />
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
-            placeholder="What are you looking for....(pizza,burgers)" aria-label="Search campus spots" />
-          <Icon name="sliders" size={38} />
+
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="What are you looking for....(pizza,burgers)"
+            aria-label="Search campus spots"
+          />
+
+          <button type="submit" className="search-button">
+            Search
+          </button>
         </form>
       </div>
 
@@ -121,7 +136,13 @@ export default function HomePage({ userName = 'Anna' }: { userName?: string }) {
               </div>
               <div className="list-side">
                 <span className="score"><Icon name="star" /> <b>{s.rating}</b> ({s.reviews})</span>
-                <button type="button" className="view">View</button>
+                <button
+                  type="button"
+                  className="view"
+                  onClick={() => navigate('/review')}
+                >
+                  View
+                </button>
               </div>
             </li>
           ))}
