@@ -1,6 +1,9 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import Icon from "../components/Icon";
+import restaurantImage from "../assets/home/burger-drink.webp";
+import { places } from "./searchData";
 import "./Review.css";
 
 const reviews = [
@@ -37,10 +40,15 @@ const reviews = [
 ];
 
 function Review() {
+  const [searchParams] = useSearchParams();
   const [activeTab, setActiveTab] = useState("Recent");
+  const [businessImageFailed, setBusinessImageFailed] = useState(false);
+  const selectedPlace = places.find((place) => String(place.id) === searchParams.get("business"));
+  const rating = selectedPlace?.rating ?? "4.8";
 
-  const visibleReviews =
-    activeTab === "Top rates"
+  const visibleReviews = selectedPlace
+    ? []
+    : activeTab === "Top rates"
       ? [...reviews].sort((a, b) => b.rating - a.rating)
       : reviews;
 
@@ -68,21 +76,28 @@ function Review() {
 
         <div className="review-business">
           <div className="review-business-image">
-            <img
-              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800"
-              alt="Restaurant interior"
-            />
+            {selectedPlace ? (
+              selectedPlace.image && !businessImageFailed
+                ? <img src={selectedPlace.image} alt={selectedPlace.name} onError={() => setBusinessImageFailed(true)} />
+                : <div className="review-image-fallback" aria-label={`${selectedPlace.name} image unavailable`}><Icon name="store" size={40} /></div>
+            ) : !businessImageFailed ? (
+              <img src={restaurantImage} alt="Restaurant interior" onError={() => setBusinessImageFailed(true)} />
+            ) : (
+              <div className="review-image-fallback" aria-label="Restaurant image unavailable">
+                <Icon name="store" size={40} />
+              </div>
+            )}
           </div>
 
           <div className="review-business-info">
-            <span className="review-category">RESTAURANT</span>
-            <h1>Campus Food Hub</h1>
-            <p>Legon Campus, University of Ghana</p>
+            <span className="review-category">{selectedPlace?.category.toUpperCase() ?? "RESTAURANT"}</span>
+            <h1>{selectedPlace?.name ?? "Campus Food Hub"}</h1>
+            <p>{selectedPlace ? `${selectedPlace.location} · ${selectedPlace.price}` : "Legon Campus, University of Ghana"}</p>
 
             <div className="review-business-rating">
-              <strong>4.8</strong>
-              <span>★★★★★</span>
-              <small>Based on 128 reviews</small>
+              <strong>{rating}</strong>
+              <span>{selectedPlace ? "★".repeat(Math.round(Number(rating))) : "★★★★★"}</span>
+              {!selectedPlace && <small>Based on 128 reviews</small>}
             </div>
 
             <button className="write-review-button"
@@ -96,21 +111,23 @@ function Review() {
           <div className="review-list-heading">
             <div>
               <h2>Reviews</h2>
-              <p>See what other students are saying.</p>
+              <p>{selectedPlace ? "Reviews are not available for this listing yet." : "See what other students are saying."}</p>
             </div>
           </div>
 
-          <div className="review-tabs">
-            {["Top rates", "With photos", "Recent"].map((tab) => (
-              <button
-                key={tab}
-                className={activeTab === tab ? "selected" : ""}
-                onClick={() => setActiveTab(tab)}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
+          {!selectedPlace && (
+            <div className="review-tabs">
+              {["Top rates", "With photos", "Recent"].map((tab) => (
+                <button
+                  key={tab}
+                  className={activeTab === tab ? "selected" : ""}
+                  onClick={() => setActiveTab(tab)}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="review-list">
             {visibleReviews.map((review) => (

@@ -3,6 +3,7 @@ import ComparePage from './pages/ComparePage'
 import HomePage from './pages/HomePage'
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import CampusLocationMap, { type CampusCoordinates } from './components/CampusLocationMap'
+import Navbar from './components/Navbar'
 import './App.css'
 import Search from './pages/Search'
 import Review from './pages/Review'
@@ -255,23 +256,7 @@ function AddCampusBusinessPage() {
 
   return (
     <div className="app-shell">
-      <header className="site-header">
-        <a className="brand" href="/" aria-label="CampusFind home">
-          <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
-              <circle cx="12" cy="9" r="2.4" />
-            </svg>
-          </span>
-          <span>Campus<span>Find</span></span>
-        </a>
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#business-details">Explore</a>
-          <a href="#campus-location">Campus map</a>
-          <a href="#campus-hours">For businesses</a>
-        </nav>
-        <a className="header-action" href="#business-details">Add a business</a>
-      </header>
+      <Navbar userName="Anna" />
 
       <main className="page-content">
         <div className="page-intro">

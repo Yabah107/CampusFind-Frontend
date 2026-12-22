@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { Store } from '../pages/homeData'
 import Icon from './Icon'
 
@@ -5,30 +6,49 @@ type Props = {
   store: Store
   liked?: boolean
   onToggleLike?: () => void
-  showOpen?: boolean
+  onView?: () => void
 }
 
-export default function StoreCard({ store, liked, onToggleLike, showOpen }: Props) {
+export default function StoreCard({ store, liked, onToggleLike, onView }: Props) {
+  const [imageFailed, setImageFailed] = useState(false)
+
   return (
-    <article className={showOpen ? 'card card-boxed' : 'card'}>
+    <article className="business-card">
       <div className="card-media">
-        {store.image && <img src={store.image} alt="" />}
+        {store.image && !imageFailed
+          ? <img src={store.image} alt="" loading="lazy" onError={() => setImageFailed(true)} />
+          : <span className="image-fallback"><Icon name="store" size={35} /></span>}
         {store.rating && (
-          <span className="badge"><Icon name="star" /> <b>{store.rating}</b> ({store.reviews})</span>
+          <span className="rating-badge">
+            <Icon name="star" size={14} />
+            <b>{store.rating}</b>
+            {store.reviews && <span>({store.reviews})</span>}
+          </span>
         )}
         {onToggleLike && (
-          <button type="button" className={liked ? 'heart liked' : 'heart'} onClick={onToggleLike}
-            aria-pressed={liked} aria-label={`Favourite ${store.name}`}>
-            <Icon name="heart" size={38} />
+          <button
+            type="button"
+            className={liked ? 'favorite-button is-favorite' : 'favorite-button'}
+            onClick={onToggleLike}
+            aria-pressed={liked}
+            aria-label={`${liked ? 'Remove' : 'Add'} ${store.name} ${liked ? 'from' : 'to'} favorites`}
+          >
+            <Icon name="heart" size={19} />
           </button>
         )}
       </div>
-      <div className="card-body">
-        <div>
+      <div className="card-info">
+        <div className="card-copy">
           <h3>{store.name}</h3>
           <p>{store.location}</p>
         </div>
-        {showOpen && <span className="open">Open now</span>}
+        {store.openStatus && <span className="open-status">{store.openStatus}</span>}
+        {onView && (
+          <button type="button" className="card-view-button" onClick={onView}>
+            View details
+            <Icon name="right" size={16} />
+          </button>
+        )}
       </div>
     </article>
   )

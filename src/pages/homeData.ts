@@ -11,9 +11,10 @@ export type Store = {
   id: string
   name: string
   location: string
-  image?: string // leave out to show a grey placeholder
+  image?: string
   rating?: string
   reviews?: string
+  openStatus?: string
 }
 
 export const favourites: Store[] = [
@@ -23,9 +24,9 @@ export const favourites: Store[] = [
 ]
 
 export const discounts: Store[] = [
-  { id: 'chicken', name: 'Chicken Man', location: 'Balme Library' },
+  { id: 'chicken', name: 'Chicken Man', location: 'Balme Library', image: burger },
   { id: 'delish', name: 'Delish Restaurant', location: 'Legon Poolside', image: burgerDrink },
-  { id: 'wu', name: 'Mr Wu’s', location: 'Pent Block A' },
+  { id: 'wu', name: 'Mr Wu’s', location: 'Pent Block A', image: table },
 ]
 
 export const topRated: Store[] = [
@@ -34,7 +35,7 @@ export const topRated: Store[] = [
   { id: 'top-delish-2', name: 'Delish Restaurant', location: 'Legon Poolside', rating: '4.5', reviews: '70' },
 ]
 
-export const allStores: Store[] = [burger, table, undefined, undefined, undefined].map((image, i) => ({
+const legacyExploreStores: Store[] = [burger, table, undefined, undefined, undefined].map((image, i) => ({
   id: `all-${i}`,
   name: 'Delish Restaurant',
   location: 'Legon Poolside',
@@ -43,10 +44,47 @@ export const allStores: Store[] = [burger, table, undefined, undefined, undefine
   reviews: '6,91',
 }))
 
+export const allStores = [...topRated, ...favourites, ...discounts, ...legacyExploreStores]
+  .reduce<Store[]>((uniqueStores, store) => {
+    const key = `${store.name.trim().toLowerCase()}|${store.location.trim().toLowerCase()}`
+    const existingIndex = uniqueStores.findIndex((item) =>
+      `${item.name.trim().toLowerCase()}|${item.location.trim().toLowerCase()}` === key)
+
+    if (existingIndex < 0) {
+      uniqueStores.push(store)
+    } else {
+      const existing = uniqueStores[existingIndex]
+      uniqueStores[existingIndex] = {
+        ...existing,
+        image: existing.image ?? store.image,
+        rating: existing.rating ?? store.rating,
+        reviews: existing.reviews ?? store.reviews,
+        openStatus: existing.openStatus ?? store.openStatus,
+      }
+    }
+
+    return uniqueStores
+  }, [])
+
 export const promos = [
-  { id: 'find', tone: 'green', title: 'Looking for something?', text: 'Find it now on' },
-  { id: 'add', tone: 'blue', title: 'Your favorite stores not Online?', text: 'Add them now on' },
-  { id: 'own', tone: 'pink', title: 'Own a business?', text: 'Connect with students now on' },
+  {
+    id: 'find',
+    title: 'Discover campus businesses',
+    text: 'Explore nearby places, products and services for everyday campus life.',
+    cta: 'Explore campus',
+  },
+  {
+    id: 'add',
+    title: 'Save your campus favourites',
+    text: 'Tap the heart on places you love and keep them close for next time.',
+    cta: 'Browse favourites',
+  },
+  {
+    id: 'own',
+    title: 'Run a campus business?',
+    text: 'Help students discover your business by adding it to CampusFind.',
+    cta: 'Add your business',
+  },
 ]
 
 export const categories = [

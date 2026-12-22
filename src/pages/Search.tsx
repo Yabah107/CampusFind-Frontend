@@ -1,141 +1,153 @@
+import { useEffect, useMemo, useState, type FormEvent } from "react"
+import { Link, useSearchParams } from "react-router-dom"
+import Icon from "../components/Icon"
+import Navbar from "../components/Navbar"
+import { places, type Place } from "./searchData"
+import "./Search.css"
 
-import { Link, useSearchParams } from "react-router-dom";
-import { useState } from "react";
-import "./Search.css";
+function SearchResultCard({ place }: { place: Place }) {
+  const [imageFailed, setImageFailed] = useState(false)
 
-const places = [
-  {
-    id: 1,
-    name: "Creamy Corner",
-    category: "Ice Cream",
-    location: "Legon Campus",
-    price: "GH₵ 25",
-    rating: "4.8",
-    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600",
-  },
-  {
-    id: 2,
-    name: "Sweet Treats",
-    category: "Desserts",
-    location: "Pentagon Hostel",
-    price: "GH₵ 20",
-    rating: "4.6",
-    image: "https://images.unsplash.com/photo-1488900128323-21503983a07e?w=600",
-  },
-  {
-    id: 3,
-    name: "Chill Spot",
-    category: "Ice Cream",
-    location: "Commonwealth Hall",
-    price: "GH₵ 30",
-    rating: "4.9",
-    image: "https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=600",
-  },
-];
+  return (
+    <article className="search-card">
+      <div className="search-card-image">
+        {place.image && !imageFailed ? (
+          <img
+            src={place.image}
+            alt={place.name}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <div className="search-image-fallback" aria-label={`${place.name} image unavailable`}>
+            <Icon name="store" size={36} />
+          </div>
+        )}
+        <span className="search-category">{place.category}</span>
+      </div>
+
+      <div className="search-card-body">
+        <div className="search-card-title">
+          <h3>{place.name}</h3>
+          <span className="search-rating" aria-label={`${place.rating} out of 5`}>
+            <Icon name="star" size={15} />
+            {place.rating}
+          </span>
+        </div>
+        <p className="search-location">
+          <span aria-hidden="true">⌖</span>
+          {place.location}
+        </p>
+        <div className="search-card-bottom">
+          <strong>{place.price}</strong>
+          <Link to={`/review?business=${place.id}`} aria-label={`View details for ${place.name}`}>
+            View details
+            <Icon name="right" size={16} />
+          </Link>
+        </div>
+      </div>
+    </article>
+  )
+}
 
 function Search() {
-  const [searchParams] = useSearchParams();
-  const [searchTerm, setSearchTerm] = useState(searchParams.get("q") ?? "Ice cream");
-  const [sortBy, setSortBy] = useState("popular");
+  const [searchParams, setSearchParams] = useSearchParams()
+  const [searchTerm, setSearchTerm] = useState(searchParams.get("q") ?? "Ice cream")
+  const [sortBy, setSortBy] = useState("rating")
 
-  const filteredPlaces = places
-    .filter((place) =>
-      `${place.name} ${place.category} ${place.location}`
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase())
-    )
-    .sort((a, b) =>
-      sortBy === "price"
-        ? Number(a.price.replace(/[^\d.]/g, "")) -
-          Number(b.price.replace(/[^\d.]/g, ""))
-        : Number(b.rating) - Number(a.rating)
-    );
+  useEffect(() => {
+    const query = searchParams.get("q")
+    if (query !== null) setSearchTerm(query)
+  }, [searchParams])
+
+  const filteredPlaces = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase()
+    return places
+      .filter((place) =>
+        `${place.name} ${place.category} ${place.location}`.toLowerCase().includes(query)
+      )
+      .sort((first, second) =>
+        sortBy === "price"
+          ? Number(first.price.replace(/[^\d.]/g, "")) - Number(second.price.replace(/[^\d.]/g, ""))
+          : Number(second.rating) - Number(first.rating)
+      )
+  }, [searchTerm, sortBy])
+
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const query = searchTerm.trim()
+    setSearchTerm(query)
+    setSearchParams(query ? { q: query } : {}, { replace: true })
+  }
 
   return (
     <main className="search-page">
-      <header className="search-header">
-        <Link to="/" className="search-logo">
-          Campus<span>Find</span>
-        </Link>
+      <Navbar userName="Anna" />
 
-        <nav className="search-nav">
-          <Link to="/">Home</Link>
-          <Link to="/search" className="active">Explore</Link>
-          <Link to="/compare">Compare</Link>
-          <Link to="/favorites">Favorites</Link>
-        </nav>
-
-        <button className="search-profile">P</button>
-      </header>
-
-      <section className="search-content">
+      <section className="search-content" aria-labelledby="search-title">
         <div className="search-intro">
           <p className="search-eyebrow">DISCOVER YOUR CAMPUS</p>
-          <h1>Find what you're looking for.</h1>
+          <h1 id="search-title">Find what you're looking for.</h1>
           <p>Explore places, products and services around your campus.</p>
         </div>
 
-        <div className="search-bar">
-          <span>⌕</span>
+        <form className="search-bar" role="search" onSubmit={submitSearch}>
+          <Icon name="search" size={22} />
+          <label className="visually-hidden" htmlFor="place-search">Search places and products</label>
           <input
-            type="text"
+            id="place-search"
+            type="search"
             placeholder="Search places, products..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(event) => setSearchTerm(event.target.value)}
           />
-          <button onClick={() => setSearchTerm(searchTerm.trim())}>
-            Search
-          </button>
-        </div>
+          <button type="submit">Search</button>
+        </form>
 
-        <div className="search-results-heading">
-          <div>
-            <h2>Search Results</h2>
-            <p>{filteredPlaces.length} results found</p>
+        <section className="search-results" aria-labelledby="results-title">
+          <div className="search-results-heading">
+            <div>
+              <span className="search-results-kicker">CAMPUS FINDS</span>
+              <h2 id="results-title">Explore businesses</h2>
+              <p aria-live="polite">
+                {filteredPlaces.length} {filteredPlaces.length === 1 ? "result" : "results"}
+                {searchTerm.trim() && <> for “{searchTerm.trim()}”</>}
+              </p>
+            </div>
+
+            <label className="search-sort">
+              <span>Sort by</span>
+              <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+                <option value="rating">Top rated</option>
+                <option value="price">Lowest price</option>
+              </select>
+            </label>
           </div>
 
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            aria-label="Sort results"
-          >
-            <option value="popular">Most popular</option>
-            <option value="price">Lowest price</option>
-          </select>
-        </div>
-
-        <div className="search-grid">
-          {filteredPlaces.map((place) => (
-            <article className="search-card" key={place.id}>
-              <img src={place.image} alt={place.name} />
-
-              <div className="search-card-body">
-                <div className="search-card-top">
-                  <span>{place.category}</span>
-                  <span>★ {place.rating}</span>
-                </div>
-
-                <h3>{place.name}</h3>
-                <p className="search-location">⌖ {place.location}</p>
-
-                <div className="search-card-bottom">
-                  <strong>{place.price}</strong>
-                  <Link to="/review">View details →</Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {filteredPlaces.length === 0 && (
-          <div className="search-empty">
-            <h3>No results found</h3>
-            <p>Try searching for something else.</p>
-          </div>
-        )}
+          {filteredPlaces.length > 0 ? (
+            <div className="search-grid">
+              {filteredPlaces.map((place) => <SearchResultCard key={place.id} place={place} />)}
+            </div>
+          ) : (
+            <div className="search-empty" role="status">
+              <span className="search-empty-icon"><Icon name="search" size={25} /></span>
+              <h3>No results found</h3>
+              <p>Try a different search term or browse another campus category.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchTerm("")
+                  setSearchParams({}, { replace: true })
+                }}
+              >
+                Clear search
+              </button>
+            </div>
+          )}
+        </section>
       </section>
     </main>
-  );
+  )
 }
 
-export default Search;
+export default Search
