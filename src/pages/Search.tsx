@@ -7,9 +7,22 @@ import "./Search.css"
 
 function SearchResultCard({ place }: { place: Place }) {
   const [imageFailed, setImageFailed] = useState(false)
+  const [showDescription, setShowDescription] = useState(false)
 
   return (
-    <article className="search-card">
+    <article
+      className="search-card"
+      role="button"
+      tabIndex={0}
+      aria-expanded={showDescription}
+      onClick={() => setShowDescription((current) => !current)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          setShowDescription((current) => !current)
+        }
+      }}
+    >
       <div className="search-card-image">
         {place.image && !imageFailed ? (
           <img
@@ -38,9 +51,14 @@ function SearchResultCard({ place }: { place: Place }) {
           <span aria-hidden="true">⌖</span>
           {place.location}
         </p>
+        {showDescription && <p className="search-description">{place.description}</p>}
         <div className="search-card-bottom">
           <strong>{place.price}</strong>
-          <Link to={`/review?business=${place.id}`} aria-label={`View details for ${place.name}`}>
+          <Link
+            to={`/review?business=${place.id}`}
+            aria-label={`View details for ${place.name}`}
+            onClick={(event) => event.stopPropagation()}
+          >
             View details
             <Icon name="right" size={16} />
           </Link>

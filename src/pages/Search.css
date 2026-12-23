@@ -168,7 +168,14 @@
   border-radius: 17px;
   background: #fff;
   box-shadow: 0 4px 14px rgba(58, 42, 33, 0.035);
+  cursor: pointer;
+  outline: none;
   transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease;
+}
+
+.search-card:focus-visible {
+  border-color: #d97850;
+  box-shadow: 0 0 0 3px rgba(255, 90, 2, 0.16);
 }
 
 .search-card:hover {
@@ -271,6 +278,13 @@
   color: #a94b20;
   font-size: 16px;
   line-height: 1;
+}
+
+.search-description {
+  margin: 10px 0 0;
+  color: #685e59;
+  font-size: 11px;
+  line-height: 1.45;
 }
 
 .search-card-bottom {

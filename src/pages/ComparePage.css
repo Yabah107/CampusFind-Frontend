@@ -377,18 +377,27 @@
 }
 
 .selected-product h3 {
-  overflow: hidden;
   margin: 4px 0 3px;
   color: #382f32;
   font-size: 14px;
   font-weight: 720;
   letter-spacing: -0.025em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .selected-product p {
   margin: 0;
+  color: #958a8a;
+  font-size: 10px;
+}
+
+.selected-product .product-description {
+  margin: 5px 0 6px;
+  color: #756a6b;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.selected-product .selected-product-unit {
   color: #958a8a;
   font-size: 10px;
 }

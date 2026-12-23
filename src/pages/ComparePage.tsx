@@ -20,6 +20,7 @@ interface Product {
   name: string
   category: string
   unit: string
+  description: string
   image: string
   offers: Offer[]
 }
@@ -30,6 +31,7 @@ const products: Product[] = [
     name: 'Jollof rice & chicken',
     category: 'Meals',
     unit: 'per plate',
+    description: 'A hearty serving of seasoned jollof rice with tender chicken, a popular campus meal option.',
     image: burgerImage,
     offers: [
       { id: 'delish-jollof', business: 'Delish Restaurant', location: 'Legon Poolside', price: 45, rating: 4.8, distance: '0.3 km' },
@@ -42,6 +44,7 @@ const products: Product[] = [
     name: 'Classic milk tea',
     category: 'Drinks',
     unit: 'per cup',
+    description: 'A creamy, refreshing milk tea with a smooth tea flavour and chewy toppings.',
     image: bobaImage,
     offers: [
       { id: 'boba-classic', business: 'Boba King', location: 'Legon Poolside', price: 28, rating: 4.9, distance: '0.4 km' },
@@ -54,6 +57,7 @@ const products: Product[] = [
     name: 'A4 black & white print',
     category: 'Printing',
     unit: 'per page',
+    description: 'Standard A4 black-and-white printing for notes, assignments and other coursework documents.',
     image: printingImage,
     offers: [
       { id: 'volta-print', business: 'Volta Printing Press', location: 'Volta Hall Annex A', price: 0.6, rating: 4.8, distance: '0.5 km' },
@@ -66,6 +70,7 @@ const products: Product[] = [
     name: 'Introduction to Economics',
     category: 'Books',
     unit: 'per book',
+    description: 'An introductory economics textbook covering core principles, markets and economic decision-making.',
     image: booksImage,
     offers: [
       { id: 'kingdom-book', business: 'Kingdom Books', location: 'Legon Poolside', price: 95, rating: 4.7, distance: '0.6 km' },
@@ -218,7 +223,8 @@ function ComparePage() {
                   <div>
                     <span>{selectedProduct.category}</span>
                     <h3>{selectedProduct.name}</h3>
-                    <p>Prices shown {selectedProduct.unit}</p>
+                    <p className="product-description">{selectedProduct.description}</p>
+                    <p className="selected-product-unit">Prices shown {selectedProduct.unit}</p>
                   </div>
                 </div>
 

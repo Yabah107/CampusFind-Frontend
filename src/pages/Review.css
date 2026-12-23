@@ -109,6 +109,12 @@
   font-size: 14px;
 }
 
+.review-business-info > .review-description {
+  max-width: 560px;
+  color: #686b78;
+  line-height: 1.55;
+}
+
 .review-business-rating {
   display: flex;
   align-items: center;

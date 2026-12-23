@@ -405,7 +405,14 @@
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 4px 14px rgba(58, 42, 33, 0.035);
+  cursor: pointer;
+  outline: none;
   transition: transform 170ms ease, box-shadow 170ms ease, border-color 170ms ease;
+}
+
+.business-card:focus-visible {
+  border-color: #d97850;
+  box-shadow: 0 0 0 3px rgba(255, 90, 2, 0.16);
 }
 
 .business-card:hover {
@@ -534,6 +541,16 @@
   line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.card-copy .card-description {
+  overflow: visible;
+  margin-top: 8px;
+  color: #685e59;
+  font-size: 11px;
+  line-height: 1.45;
+  text-overflow: initial;
+  white-space: normal;
 }
 
 .open-status {

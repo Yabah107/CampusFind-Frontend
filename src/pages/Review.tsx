@@ -93,6 +93,7 @@ function Review() {
             <span className="review-category">{selectedPlace?.category.toUpperCase() ?? "RESTAURANT"}</span>
             <h1>{selectedPlace?.name ?? "Campus Food Hub"}</h1>
             <p>{selectedPlace ? `${selectedPlace.location} · ${selectedPlace.price}` : "Legon Campus, University of Ghana"}</p>
+            {selectedPlace && <p className="review-description">{selectedPlace.description}</p>}
 
             <div className="review-business-rating">
               <strong>{rating}</strong>

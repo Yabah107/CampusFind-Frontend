@@ -11,6 +11,7 @@ export type Store = {
   id: string
   name: string
   location: string
+  description?: string
   image?: string
   rating?: string
   reviews?: string
@@ -18,27 +19,28 @@ export type Store = {
 }
 
 export const favourites: Store[] = [
-  { id: 'volta', name: 'Volta Printing Press', location: 'Volta hall Annex A', image: printingPress },
-  { id: 'boba', name: 'Boba King', location: 'Legon Poolside', image: boba },
-  { id: 'kingdom', name: 'Kingdom books', location: 'Legon Poolside', image: kingdomBooks },
+  { id: 'volta', name: 'Volta Printing Press', location: 'Volta hall Annex A', description: 'Campus printing and document services for assignments, notes and presentations.', image: printingPress },
+  { id: 'boba', name: 'Boba King', location: 'Legon Poolside', description: 'Bubble tea and refreshing drinks available in a range of flavours.', image: boba },
+  { id: 'kingdom', name: 'Kingdom books', location: 'Legon Poolside', description: 'Books and study materials for courses and general reading.', image: kingdomBooks },
 ]
 
 export const discounts: Store[] = [
-  { id: 'chicken', name: 'Chicken Man', location: 'Balme Library', image: burger },
-  { id: 'delish', name: 'Delish Restaurant', location: 'Legon Poolside', image: burgerDrink },
-  { id: 'wu', name: 'Mr Wu’s', location: 'Pent Block A', image: table },
+  { id: 'chicken', name: 'Chicken Man', location: 'Balme Library', description: 'Quick campus meals and chicken dishes at affordable prices.', image: burger },
+  { id: 'delish', name: 'Delish Restaurant', location: 'Legon Poolside', description: 'A campus restaurant serving familiar meals, snacks and drinks.', image: burgerDrink },
+  { id: 'wu', name: 'Mr Wu’s', location: 'Pent Block A', description: 'Casual dining and takeaway options for students around campus.', image: table },
 ]
 
 export const topRated: Store[] = [
-  { id: 'top-delish', name: 'Delish Restaurant', location: 'Legon Poolside', image: burger, rating: '5.0', reviews: '6,91' },
-  { id: 'sweet', name: 'Sweet top bites', location: 'Pent Block C', image: ribs, rating: '4.7', reviews: '4591' },
-  { id: 'top-delish-2', name: 'Delish Restaurant', location: 'Legon Poolside', rating: '4.5', reviews: '70' },
+  { id: 'top-delish', name: 'Delish Restaurant', location: 'Legon Poolside', description: 'A highly rated spot for popular campus meals and refreshments.', image: burger, rating: '5.0', reviews: '6,91' },
+  { id: 'sweet', name: 'Sweet top bites', location: 'Pent Block C', description: 'Tasty bites and snacks for a quick meal or shared treat.', image: ribs, rating: '4.7', reviews: '4591' },
+  { id: 'top-delish-2', name: 'Delish Restaurant', location: 'Legon Poolside', description: 'A convenient campus restaurant with meals and takeaway options.', rating: '4.5', reviews: '70' },
 ]
 
 const legacyExploreStores: Store[] = [burger, table, undefined, undefined, undefined].map((image, i) => ({
   id: `all-${i}`,
   name: 'Delish Restaurant',
   location: 'Legon Poolside',
+  description: 'Campus meals and everyday dining options close to Legon.',
   image,
   rating: '5.0',
   reviews: '6,91',
@@ -60,6 +62,7 @@ export const allStores = [...topRated, ...favourites, ...discounts, ...legacyExp
         rating: existing.rating ?? store.rating,
         reviews: existing.reviews ?? store.reviews,
         openStatus: existing.openStatus ?? store.openStatus,
+        description: existing.description ?? store.description,
       }
     }
 
